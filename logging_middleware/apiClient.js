@@ -1,11 +1,8 @@
 const axios = require('axios');
-
 let token = null;
-
 function setToken(newToken) {
   token = newToken;
 }
-
 async function sendLog(logData) {
   try {
     const res = await axios.post(
@@ -22,5 +19,4 @@ async function sendLog(logData) {
     console.error("Log API error:", err.message);
   }
 }
-
 module.exports = { sendLog, setToken };

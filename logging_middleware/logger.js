@@ -1,5 +1,4 @@
 const { sendLog } = require('./apiClient');
-
 async function Log(stack, level, pkg, message) {
   return await sendLog({
     stack,
@@ -8,5 +7,4 @@ async function Log(stack, level, pkg, message) {
     message
   });
 }
-
 module.exports = Log;
