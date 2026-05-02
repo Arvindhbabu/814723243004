@@ -1,6 +1,5 @@
 const { sendNotifications } = require('./service');
 const Log = require('../logging_middleware/logger');
-
 async function notify(req, res) {
   try {
     await Log("backend", "info", "controller", "Notify endpoint hit");

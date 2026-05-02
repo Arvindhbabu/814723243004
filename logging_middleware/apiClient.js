@@ -1,11 +1,8 @@
 const axios = require('axios');
 const fs = require('fs');
 require('dotenv').config();
-
 const BASE_URL = process.env.BASE_URL;
 let token = process.env.ACCESS_TOKEN || null;
-
-// Persist token to .env (overwrite or append)
 function persistToken(newToken) {
   token = newToken;
 
@@ -25,7 +22,6 @@ function persistToken(newToken) {
 }
 
 async function registerAndAuth() {
-  // 👉 Read ALL required fields from runtime env (NOT .env file)
   const userData = {
     email: process.env.EMAIL,
     name: process.env.NAME,
@@ -35,7 +31,6 @@ async function registerAndAuth() {
     accessCode: process.env.ACCESS_CODE
   };
 
-  // Basic guard (fail fast, clean error)
   const missing = Object.entries(userData)
     .filter(([, v]) => !v)
     .map(([k]) => k);
@@ -44,11 +39,9 @@ async function registerAndAuth() {
     throw new Error(`Missing required env vars: ${missing.join(', ')}`);
   }
 
-  // Register (one-time; if already registered, server may still allow auth with existing creds)
   const reg = await axios.post(`${BASE_URL}/register`, userData);
   const { clientID, clientSecret } = reg.data;
 
-  // Auth
   const auth = await axios.post(`${BASE_URL}/auth`, {
     ...userData,
     clientID,
