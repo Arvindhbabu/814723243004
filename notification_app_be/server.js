@@ -1,43 +1,33 @@
 const express = require('express');
-const axios = require('axios');
+require('dotenv').config();
+
 const routes = require('./routes');
-const { setToken } = require('../logging_middleware/apiClient');
+const { registerAndAuth } = require('../logging_middleware/apiClient');
+
 const app = express();
 app.use(express.json());
 
-const BASE_URL = "http://20.207.122.201/evaluation-service";
+const PORT = process.env.PORT || 3000;
 
-const userData = {
-  email: "arvindhbabu23@gmail.com",
-  name: "Arvindh Babu V",
-  mobileNo: "9384751199",
-  githubUsername: "Arvindhbabu",
-  rollNo: "814723243004",
-  accessCode: "QkbpxH"
-};
-
-async function init() {
+async function start() {
   try {
-    const regRes = await axios.post(`${BASE_URL}/register`, userData);
-    const { clientID, clientSecret } = regRes.data;
-
-    const authRes = await axios.post(`${BASE_URL}/auth`, {
-      ...userData,
-      clientID,
-      clientSecret
-    });
-
-    await setToken(authRes.data.access_token);
+    if (!process.env.ACCESS_TOKEN) {
+      console.log('No token found. Registering & authenticating...');
+      await registerAndAuth();
+      console.log('Token acquired and stored in .env');
+    } else {
+      console.log('Using existing ACCESS_TOKEN from .env');
+    }
 
     app.use('/api', routes);
 
-    app.listen(3000, () => {
-      console.log("Server running on port 3000");
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
     });
 
   } catch (err) {
-    console.error("Startup error:", err.message);
+    console.error('Startup failed:', err.response?.data || err.message);
   }
 }
 
-init();
+start();

@@ -1,9 +1,12 @@
-const service = require('./service');
+const { sendNotifications } = require('./service');
 const Log = require('../logging_middleware/logger');
+
 async function notify(req, res) {
   try {
-    await Log("backend", "info", "controller", "Notification triggered");
-    const data = await service.sendNotifications();
+    await Log("backend", "info", "controller", "Notify endpoint hit");
+
+    const data = await sendNotifications();
+
     res.status(200).json({
       success: true,
       data
@@ -17,4 +20,5 @@ async function notify(req, res) {
     });
   }
 }
+
 module.exports = { notify };

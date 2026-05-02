@@ -13,7 +13,7 @@
 
 ## Flow
 
-User hits API → Controller → Service → Scheduler → Response
+User hits API -> Controller -> Service -> Scheduler -> Response
 
 ## Logging
 

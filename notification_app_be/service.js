@@ -1,5 +1,6 @@
 const { getDueVehicles } = require('../vehicle_maintenance_scheduler/scheduler');
 const Log = require('../logging_middleware/logger');
+
 async function sendNotifications() {
   const vehicles = getDueVehicles();
 
@@ -9,4 +10,5 @@ async function sendNotifications() {
     message: `${v.name} needs servicing`
   }));
 }
+
 module.exports = { sendNotifications };
